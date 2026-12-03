@@ -1,0 +1,42 @@
+@media(max-width:760px) {
+  .site-header[data-menu-open] .site-menu { max-height:calc(100dvh - 68px); overflow:auto; overscroll-behavior:contain; }
+  .site-menu a { min-height:44px; }
+  .site-actions .site-buy,.site-actions .site-menu-toggle { min-height:44px; }
+  .site-footer { padding-inline:5%; }
+  .site-footer .footer-social a { width:44px;height:44px; }
+  .site-footer .footer-links a { display:inline-flex; align-items:center; min-height:34px; }
+  .home-testing { padding:42px 6%; }
+  .home-test-copy { width:100%; }
+  .home-test-demos { grid-template-columns:minmax(0,1fr); gap:20px; }
+  .home-test-card { width:min(100%,calc(min(320px,39svh) + 18px)); justify-self:center; padding:8px; }
+  .home-test-card h3 { font-size:1.65rem; margin-bottom:12px; }
+  .home-test-card p { font-size:1rem; }
+  .home-test-player,.testing-player { width:min(100%,320px,39svh); }
+  .home-test-player .disassembly-toggle,.testing-player .disassembly-toggle { width:44px;height:44px;font-size:16px; }
+  .home-test-note { width:min(100%,440px); justify-self:center; }
+  .test-videos .video-grid, .lab .meters { grid-template-columns:minmax(0,1fr); }
+  .meter-card { padding:20px 16px; }
+  .meter-card output { overflow-wrap:anywhere; }
+  .intro h1,.shop-heading h1,.policy h1 { font-size:clamp(2.25rem,10vw,3.4rem); overflow-wrap:break-word; }
+  .policy { padding:32px 6% 50px; }
+  .policy a,.answers a { overflow-wrap:anywhere; }
+  .material-card h3 { overflow-wrap:break-word; }
+  .details summary,.answers summary { min-height:44px; }
+  .cart-row { min-width:0; }
+}
+@media(max-width:690px) {
+  .hero .copy { top:8%; left:6%; max-width:88%; }
+  .hero .copy p { font-size:1rem; }
+  .hero .cta { min-height:44px; display:inline-flex; align-items:center; }
+  .hero h1 { font-size:clamp(2.5rem,10vw,4rem); }
+  .feature-copy .text-link { display:table; margin:12px 0 0; padding:8px 0; }
+  .feature .feature-photo,.intro figure,.pel figure { min-width:0; }
+  .intro figure,.pel figure { min-height:clamp(225px,66vw,370px); }
+  .pel.contained figure { min-height:0; }
+  .single-shop .shop-actions button { min-height:44px; }
+  .single-shop .model-toggle button { min-height:38px; }
+  .single-shop .shop-spec dl div { gap:8px; }
+  .single-shop .shop-spec dd { min-width:0; overflow-wrap:break-word; }
+  #shop-dialog { max-width:calc(100vw - 20px); padding:18px; }
+  .disassembly .inline-link { min-height:36px; }
+}

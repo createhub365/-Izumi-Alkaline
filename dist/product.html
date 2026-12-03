@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product | Izumi Alkaline</title><meta name="description" content="A gravity-fed water device with a rounded copper chamber and an SS304 stainless steel body."><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="site-header.css"><link rel="stylesheet" href="site-footer.css"><link rel="stylesheet" href="mobile-layout.css"><style>.product-editorial { width: min(1120px, calc(100% - 32px)); margin: clamp(20px, 4vw, 52px) auto clamp(40px, 7vw, 80px); }
+.product-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; overflow: hidden; border-radius: 22px; }
+.product-overview { background: radial-gradient(ellipse at top left, #315648, #142e26 75%); color: #fcf3e4; }
+.product-cartridge { margin-top: clamp(22px, 5vw, 60px); background: #e9eee3; border: 1px solid #bfcdc0; scroll-margin-top: calc(var(--site-header-height, 76px) + 16px); }
+.product-copy { padding: clamp(22px, 5vw, 60px); }
+.product-editorial h1, .product-editorial h2, .product-editorial h3 { margin: 0; line-height: 1.05; }
+.product-editorial h1 { font-size: clamp(46px, 7vw, 88px); }
+.product-editorial h2 { font-size: clamp(33px, 5vw, 58px); }
+.product-editorial p { margin: 10px 0 0; line-height: 1.5; }
+.product-art { display: block; align-self: start; }
+.product-art:focus-visible { outline-offset: -4px; }
+.product-art img { display: block; width: 100%; height: auto; }
+.product-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 22px; }
+.product-button { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 7px 16px; border-radius: 999px; background: #ebba94; color: #173329; font-weight: 650; text-decoration: none; }
+.product-button:hover { background: #f6d1b3; }
+.product-text-link { display: inline-block; padding-block: 8px; text-underline-offset: 4px; font-weight: 600; }
+.product-media { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; padding: 0; list-style: none; }
+.product-media li { border: 1px solid #9bb3a3; border-radius: 100px; padding: 4px 10px; font-size: .88rem; background: #faf8f0; }
+.product-editorial .product-note { color: #426054; font-size: .875rem; margin-bottom: 6px; }
+.product-flow { margin-top: clamp(28px, 6vw, 72px); }
+.product-flow ol { padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; }
+.product-flow li { padding: clamp(12px, 2vw, 22px); border: 1px solid #bfcdc0; border-radius: 14px; background: #faf8f0; }
+.product-flow h3 { font-size: clamp(18px, 3vw, 27px); }
+.product-flow li p { font-size: .9rem; }
+@media (max-width: 640px) {
+  .product-spread { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
+  .product-flow ol { grid-template-columns: minmax(0, 1fr); }
+}
+.cartridge-preview { width: min(94vw, 740px); max-width: none; max-height: 92vh; max-height: 92dvh; padding: 0; border: 1px solid #8da898; border-radius: 16px; color: #173329; background: #faf7ee; overscroll-behavior: contain; }
+.cartridge-preview::backdrop { background: rgba(9, 24, 19, .78); }
+.cartridge-preview-bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 12px; background: #faf7ee; }
+.cartridge-preview-bar button { min-width: 44px; min-height: 44px; border: 1px solid #9bb3a3; border-radius: 50%; background: transparent; color: inherit; font-size: 1.5rem; cursor: pointer; }
+.cartridge-preview-bar button:focus-visible { outline: 2px solid #236354; outline-offset: 2px; }
+.cartridge-preview img { display: block; width: 100%; height: auto; }
+body:has(.cartridge-preview[open]) { overflow: hidden; }
+</style></head><body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="./"><img src="media/izumi-logo.png" width="122" height="47" alt="Izumi Alkaline home"></a>
+    <nav class="site-menu" id="site-menu" aria-label="Main navigation"><a href="./">Home</a><a href="product.html" aria-current="page">Product</a><a href="materials.html">Materials</a><a href="water-testing.html">Water Testing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+    <div class="site-actions"><a class="site-buy" href="shop.html">Buy Now</a>
+      <button class="site-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="product-editorial">
+  <section class="product-spread product-overview" aria-labelledby="inside-title">
+    <div class="product-copy">
+      <h1 id="inside-title">Inside Izumi</h1>
+      <p>Follow the assembly from the rounded copper chamber to the water outlet.</p>
+      <div class="product-actions">
+        <a class="product-button" href="#cartridge">Explore cartridge layers <span aria-hidden="true">↓</span></a>
+        <a class="product-text-link" href="./#disassembly-video">Watch disassembly <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a class="product-art" href="media/inside-izumi.webp" aria-label="Open full-size exploded illustration">
+      <img src="media/inside-izumi.webp" width="1122" height="1402" alt="Exploded view of the Izumi device from copper chamber to outlet" decoding="async">
+    </a>
+  </section>
+  <section class="product-spread product-cartridge" id="cartridge" aria-labelledby="cartridge-title">
+    <div class="product-copy">
+      <h2 id="cartridge-title">Cartridge layers</h2>
+      <p>Water flows through the media stack inside the stainless steel body.</p>
+      <ul class="product-media" aria-label="Cartridge materials">
+        <li>Magnesium</li><li>Zinc</li><li>Korean Stone</li><li>Himalayan Stone</li><li>Japanese Stone</li>
+      </ul>
+      <p class="product-note">The illustration shows seven bands, including repeats. Layer colors are illustrative.</p>
+      <a class="product-text-link" href="media/cartridge-layers.webp" data-cartridge-preview>View full-size illustration <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="product-art" href="media/cartridge-layers.webp" data-cartridge-preview aria-label="Open full-size cartridge illustration">
+      <img src="media/cartridge-layers.webp" width="1107" height="1421" alt="Izumi cartridge illustration with seven labeled media bands" loading="lazy" decoding="async">
+    </a>
+  </section>
+  <section class="product-flow" aria-labelledby="product-flow-title">
+    <h2 id="product-flow-title">From inlet to outlet</h2>
+    <ol>
+      <li><h3>Pour</h3><p>Add water to the copper chamber.</p></li>
+      <li><h3>Let it flow</h3><p>Gravity moves water through the layers.</p></li>
+      <li><h3>Collect</h3><p>Place a clean container under the outlet.</p></li>
+    </ol>
+    <a class="product-button" href="shop.html">Compare sizes and buy <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<dialog class="cartridge-preview" id="cartridge-preview" aria-labelledby="cartridge-preview-title">
+  <form method="dialog" class="cartridge-preview-bar">
+    <strong id="cartridge-preview-title">Cartridge layers</strong>
+    <button type="submit" aria-label="Close illustration" autofocus>&times;</button>
+  </form>
+  <img width="1107" height="1421" alt="Izumi cartridge illustration with seven labeled media bands">
+</dialog>
+<script>
+  const cartridgePreview = document.querySelector('#cartridge-preview');
+  const previewImage = cartridgePreview.querySelector('img');
+  if (typeof cartridgePreview.showModal === 'function') {
+    document.querySelectorAll('a[data-cartridge-preview]').forEach((link) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (!previewImage.hasAttribute('src')) previewImage.src = link.href;
+        cartridgePreview.showModal();
+      });
+    });
+    cartridgePreview.addEventListener('click', (event) => {
+      if (event.target === cartridgePreview) cartridgePreview.close();
+    });
+  }
+</script>
+<footer class="site-footer" aria-label="Site footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <a href="./"><img src="media/izumi-logo.png" width="144" height="55" alt="Izumi Alkaline home"></a>
+      <p>Copper and stainless steel.<br>Powered by gravity.</p>
+      <div class="footer-social" aria-label="Social and contact">
+        <a href="https://www.instagram.com/izumialkaline/" aria-label="Izumi on Instagram"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/share/1JYgN1kqqj/" aria-label="Izumi on Facebook"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.2-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.7v8z"/></svg></a>
+        <a href="mailto:info@izumialkaline.com" aria-label="Email Izumi"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Explore Izumi">
+      <h2>Explore</h2>
+      <a href="product.html">The Device</a><a href="materials.html">Materials</a><a href="water-testing.html">Water Testing</a><a href="shop.html">Shop</a>
+    </nav>
+    <nav class="footer-links" aria-label="Support">
+      <h2>Support</h2>
+      <a href="contact.html">Contact</a><a href="faq.html">FAQs</a><a href="shipping.html">Shipping Policy</a><a href="refund.html">Returns, Refunds &amp; Warranty</a>
+    </nav>
+    <nav class="footer-links" aria-label="Legal">
+      <h2>Legal</h2>
+      <a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+  <figure class="footer-badges"><div class="footer-badge-art"><img src="media/footer-badges-draft.webp" width="1100" height="367" loading="lazy" decoding="async" alt="ISO 9001:2015, GMP, BPA Free and Eco Friendly marks from Izumi packaging"></div><figcaption>Marks shown on Izumi packaging</figcaption></figure>
+  <div class="footer-bottom"><small>&copy; 2026 Izumi Alkaline</small></div>
+</footer><script src="site-header.js" defer></script></body></html>
