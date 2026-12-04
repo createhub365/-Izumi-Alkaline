@@ -21,7 +21,7 @@
     // Supabase (orders, queries, visit counts, products for the /admin panel). URL and anon key are public by design;
     // the service_role key is a SECRET: add it in Cloudflare as SUPABASE_SERVICE_KEY (type "Secret"), never here.
     "SUPABASE_URL": "https://boucrxqqimxvhhcwcanr.supabase.co",
-    "SUPABASE_ANON_KEY": ""
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJvdWNyeHFxaW14dmhoY3djYW5yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTQ5NTAsImV4cCI6MjExMTk3MDk1MH0.IDaa2GHM4HkI2QFsuLq8hvyZ_ZUzDp6MOvHEauB65hM"
   },
   // Order list (recommended). Create a KV namespace named izumi-orders in Cloudflare, then remove the // below
   // and paste its id. Without it, every order is emailed instead (needs RESEND_API_KEY).
