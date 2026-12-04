@@ -1,0 +1,26 @@
+// Izumi Alkaline: one Cloudflare Worker = the static site (dist/) + the checkout API (worker/index.js).
+// Cloudflare builds this from the GitHub repo root with `npx wrangler deploy`.
+// Secrets (PAYU_KEY, PAYU_SALT, RESEND_API_KEY) are NOT here: the owner adds them in
+// Cloudflare > Workers & Pages > izumi-alkaline > Settings > Variables and Secrets (type "Secret").
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "izumi-alkaline",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "PAYU_MODE": "test",
+    "ORDER_EMAIL": "info@izumialkaline.com",
+    "MAIL_FROM": "Izumi website <orders@izumialkaline.com>"
+  },
+  // Order list (recommended). Create a KV namespace named izumi-orders in Cloudflare, then remove the // below
+  // and paste its id. Without it, every order is emailed instead (needs RESEND_API_KEY).
+  // "kv_namespaces": [{ "binding": "ORDERS", "id": "PASTE-KV-NAMESPACE-ID" }],
+  "observability": { "enabled": true }
+}

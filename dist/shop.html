@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy Izumi | Izumi Alkaline</title><meta name="description" content="Compare Small and Large Izumi water devices and request an order."><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="site-header.css"><link rel="stylesheet" href="site-footer.css"><link rel="stylesheet" href="mobile-layout.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buy Izumi | Izumi Alkaline</title><meta name="description" content="Compare Small and Large Izumi water devices and order online with free delivery in India."><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="site-header.css"><link rel="stylesheet" href="site-footer.css"><link rel="stylesheet" href="mobile-layout.css"></head><body>
 
 <header class="site-header">
   <div class="site-header-inner">
@@ -35,14 +35,40 @@
 <h2 id="model-name">Small Device</h2><p class="offer-price" id="model-price">&#8377;8,000</p>
 <dl><div><dt>Capacity</dt><dd id="model-capacity">10,000–15,000 litres</dd></div><div><dt>Size</dt><dd id="model-size">9 inches</dd></div><div><dt>Weight</dt><dd id="model-weight">700 g</dd></div></dl>
 <div class="shop-actions"><button class="pill" type="button" data-buy="small">Buy Now</button><button class="cart-outline" type="button" data-add="small">Add to Cart</button></div>
-</div></article></section><section class="band"><h2>Delivery and warranty</h2><p>Domestic delivery is estimated at 2–4 working days. International delivery is available for supported destinations and estimated at 4–8 working days.</p><p>Large has a one-year full-device replacement warranty for eligible claims. Confirm Small warranty terms with Izumi before ordering.</p><p><a class="inline-link" href="shipping.html">Shipping policy</a> · <a class="inline-link" href="refund.html">Replacement and warranty policy</a></p></section><p class="cart-feedback" id="cart-feedback" role="status" hidden></p>
+</div></article></section><section class="band"><h2>Delivery and warranty</h2><p>Free delivery within India, estimated at 2–4 working days. International delivery is available for supported destinations and estimated at 4–8 working days.</p><p>Large has a one-year full-device replacement warranty for eligible claims. Confirm Small warranty terms with Izumi before ordering.</p><p><a class="inline-link" href="shipping.html">Shipping policy</a> · <a class="inline-link" href="refund.html">Replacement and warranty policy</a></p></section><div class="cart-feedback" id="cart-feedback" role="status" hidden><span id="cart-feedback-text"></span> <button type="button" id="feedback-view-cart">View cart</button></div>
 <dialog id="shop-dialog" aria-labelledby="cart-title">
   <form method="dialog" class="cart-close"><button class="cart-outline" aria-label="Close">Close</button></form>
-  <h2 id="cart-title">Your cart</h2>
-  <div id="cart-lines"></div>
-  <p id="cart-subtotal"></p>
-  <p id="order-note">Delivery is confirmed by Izumi. Continue by email to arrange payment.</p>
-  <a class="pill" id="order-email">Continue by email</a>
+  <div id="cart-step">
+    <h2 id="cart-title">Your cart</h2>
+    <div id="cart-lines"></div>
+    <p id="cart-subtotal"></p>
+    <button class="pill checkout-next" id="to-address" type="button">Add delivery address</button>
+    <button class="cart-outline" id="cart-empty-link" type="button" hidden>Choose a device</button>
+    <p class="checkout-small">Delivery inside India. For other countries, <a href="contact.html">contact Izumi</a>.</p>
+  </div>
+  <form id="address-form" class="address-form" method="post" action="/api/pay" hidden>
+    <button class="back-link" id="back-to-cart" type="button">← Back to cart</button>
+    <h2>Delivery address</h2>
+    <input type="hidden" name="items">
+    <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field-grid">
+      <label class="full">Full name<input name="name" required maxlength="60" autocomplete="name"></label>
+      <label>Mobile number<input name="phone" type="tel" required inputmode="numeric" maxlength="14" pattern="(\+?91)?[6-9][0-9]{9}" autocomplete="tel-national" placeholder="10-digit mobile"></label>
+      <label>Email<input name="email" type="email" required maxlength="100" autocomplete="email" placeholder="For order updates"></label>
+      <label class="full">House / flat no., building, street<input name="address1" required maxlength="120" autocomplete="address-line1"></label>
+      <label class="full">Area, colony, village<input name="address2" required maxlength="120" autocomplete="address-line2"></label>
+      <label class="full"><span>Landmark <span class="optional">(optional)</span></span><input name="landmark" maxlength="80"></label>
+      <label>PIN code<input name="pincode" required inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" autocomplete="postal-code"></label>
+      <label>City / town<input name="city" required maxlength="60" autocomplete="address-level2"></label>
+      <label class="full">State<select name="state" required autocomplete="address-level1"><option value="">Choose state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></label>
+      <label class="full"><span>Note for delivery <span class="optional">(optional)</span></span><textarea name="note" rows="2" maxlength="200" placeholder="Best time to call, floor, etc."></textarea></label>
+    </div>
+    <h3>Order summary</h3>
+    <dl class="checkout-summary" id="checkout-summary"></dl>
+    <label class="consent"><input type="checkbox" name="consent" required> I agree to the <a href="terms.html" target="_blank">Terms</a>, <a href="shipping.html" target="_blank">Shipping</a> and <a href="refund.html" target="_blank">Refund</a> policies.</label>
+    <button class="pill pay-button" id="pay-button" type="submit">Send order by email</button>
+    <p class="checkout-small" id="pay-note"></p>
+  </form>
 </dialog></main>
 <footer class="site-footer" aria-label="Site footer">
   <div class="footer-content">
@@ -69,5 +95,5 @@
     </nav>
   </div>
   <figure class="footer-badges"><div class="footer-badge-art"><img src="media/footer-badges-draft.webp" width="1100" height="367" loading="lazy" decoding="async" alt="ISO 9001:2015, GMP, BPA Free and Eco Friendly marks from Izumi packaging"></div><figcaption>Marks shown on Izumi packaging</figcaption></figure>
-  <div class="footer-bottom"><small>&copy; 2026 Izumi Alkaline</small></div>
+  <div class="footer-bottom"><small>&copy; 2026 Izumi Alkaline. Izumi Alkaline is a brand of YASEEN'S GADGETS GALLERY (sole proprietorship), Malerkotla, Punjab, India.</small></div>
 </footer><script src="shop-gallery.js" defer></script><script src="shop-cart.js" defer></script><script src="site-header.js" defer></script><script src="sw-register.js" defer></script></body></html>
