@@ -1,7 +1,7 @@
 /* Izumi service worker: after the first visit, pages, styles, scripts and images open from this device.
    Videos are left to the browser's own cache (Range requests), which _headers keeps for 30 days.
    Bump VERSION on every deploy so old files are cleared. */
-const VERSION = 'izumi-v3-2026-12-03';
+const VERSION = 'izumi-v4-2026-12-04';
 // The host serves pages at clean URLs (/shop.html -> 307 -> /shop), so pages are stored by clean URL.
 const CORE = [
   './', 'shop', 'product', 'materials', 'water-testing', 'contact',
