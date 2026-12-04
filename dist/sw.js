@@ -1,13 +1,13 @@
 /* Izumi service worker: after the first visit, pages, styles, scripts and images open from this device.
    Videos are left to the browser's own cache (Range requests), which _headers keeps for 30 days.
    Bump VERSION on every deploy so old files are cleared. */
-const VERSION = 'izumi-v7-2026-12-04';
+const VERSION = 'izumi-v9-2026-12-04';
 // The host serves pages at clean URLs (/shop.html -> 307 -> /shop), so pages are stored by clean URL.
 const CORE = [
   './', 'shop', 'product', 'materials', 'water-testing', 'contact',
   'faq', 'privacy', 'refund', 'shipping', 'terms',
   'site-header.css', 'site-footer.css', 'mobile-layout.css', 'pages.css',
-  'site-header.js', 'shop-cart.js', 'shop-gallery.js', 'water-testing.js', 'disassembly-player.js', 'sw-register.js',
+  'site-header.js', 'track.js', 'contact-form.js', 'shop-cart.js', 'shop-gallery.js', 'water-testing.js', 'disassembly-player.js', 'sw-register.js',
   'media/izumi-logo.png', 'media/hero-device.webp', 'media/izumi-desktop.jpg', 'media/izumi-mobile.jpg'
 ];
 
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;   // admin is always fresh from the network
   if (/\.(mp4|webm|mov)$/i.test(url.pathname) || req.headers.has('range')) return;
 
   // Links say shop.html; answer the host's redirect here, without a network round trip.

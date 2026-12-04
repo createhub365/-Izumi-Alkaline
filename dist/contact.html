@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | Izumi Alkaline</title><meta name="description" content="Get in touch about the device, ordering or water testing."><link rel="stylesheet" href="pages.css?v=20261204c"><link rel="stylesheet" href="site-header.css?v=20261204c"><link rel="stylesheet" href="site-footer.css?v=20261204c"><link rel="stylesheet" href="mobile-layout.css?v=20261204c"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | Izumi Alkaline</title><meta name="description" content="Get in touch about the device, ordering or water testing."><link rel="stylesheet" href="pages.css?v=20261204g"><link rel="stylesheet" href="site-header.css?v=20261204g"><link rel="stylesheet" href="site-footer.css?v=20261204g"><link rel="stylesheet" href="mobile-layout.css?v=20261204g"></head><body>
 
 <header class="site-header">
   <div class="site-header-inner">
@@ -9,7 +9,17 @@
     </div>
   </div>
 </header><script>document.querySelector('.site-header').setAttribute('data-menu-ready','')</script>
-<main><section class="intro"><div><p class="eyebrow">Contact</p><h1>Talk to Izumi.</h1><p>Get in touch about the device, ordering or water testing.</p></div><figure><img src="media/izumi-desktop.jpg" alt="A turquoise river beneath misty Japanese mountains" loading="lazy" decoding="async"></figure></section><section class="answers"><h2>Get in touch</h2><p>For product enquiries, ordering, or help with your Izumi device, email the Izumi team or open their existing enquiry page.</p><p><a class="pill" href="mailto:info@izumialkaline.com">Email Izumi</a></p><p><a class="inline-link" href="https://morning-mode-7bf3.createhub365.workers.dev/contact.html">Open enquiry page</a></p></section><section class="answers"><h2>Business details</h2><p>Izumi Alkaline is a brand of <strong>YASEEN'S GADGETS GALLERY</strong> (sole proprietorship; proprietor Mohammad Yaseen).</p><p>YASEEN'S GADGETS GALLERY<br>College Road, Near Fine Furniture<br>Malerkotla, Punjab 148023, India</p><p>Phone: <a class="inline-link" href="tel:+919115137766">+91 91151 37766</a><br>Email: <a class="inline-link" href="mailto:info@izumialkaline.com">info@izumialkaline.com</a></p></section></main>
+<main><section class="intro"><div><p class="eyebrow">Contact</p><h1>Talk to Izumi.</h1><p>Get in touch about the device, ordering or water testing.</p></div><figure><img src="media/izumi-desktop.jpg" alt="A turquoise river beneath misty Japanese mountains" loading="lazy" decoding="async"></figure></section><section class="answers"><h2>Get in touch</h2><p>For product enquiries, ordering, or help with your Izumi device, email or message the Izumi team.</p><p><a class="pill" href="mailto:info@izumialkaline.com">Email Izumi</a></p></section><section class="answers contact-form-box" id="enquiry" hidden><h2>Send a message</h2><p>Write to Izumi here. We reply by email or phone.</p>
+<form id="contact-form" class="field-grid contact-form" method="post" action="/api/contact">
+<div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+<label>Your name <input name="name" required maxlength="80" autocomplete="name"></label>
+<label><span>Phone <span class="optional">(optional)</span></span><input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"></label>
+<label class="full"><span>Email <span class="optional">(email or phone needed)</span></span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+<label class="full">Topic<select name="topic"><option>Buying a device</option><option>An order I placed</option><option>Water testing</option><option>Help with my device</option><option>Something else</option></select></label>
+<label class="full">Message <textarea name="message" required maxlength="2000" rows="5"></textarea></label>
+<div class="full"><button class="pill" type="submit">Send message</button> <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p></div>
+<p class="full fine-print">Your message is kept only to answer you. See the <a class="inline-link" href="privacy.html">privacy policy</a>.</p>
+</form></section><section class="answers"><h2>Business details</h2><p>Izumi Alkaline is a brand of <strong>YASEEN'S GADGETS GALLERY</strong> (sole proprietorship; proprietor Mohammad Yaseen).</p><p>YASEEN'S GADGETS GALLERY<br>College Road, Near Fine Furniture<br>Malerkotla, Punjab 148023, India</p><p>Phone: <a class="inline-link" href="tel:+919115137766">+91 91151 37766</a><br>Email: <a class="inline-link" href="mailto:info@izumialkaline.com">info@izumialkaline.com</a></p></section></main>
 <footer class="site-footer" aria-label="Site footer">
   <div class="footer-content">
     <div class="footer-brand">
@@ -36,4 +46,4 @@
   </div>
   <figure class="footer-badges"><div class="footer-badge-art"><img src="media/footer-badges-draft.webp" width="1100" height="367" loading="lazy" decoding="async" alt="ISO 9001:2015, GMP, BPA Free and Eco Friendly marks from Izumi packaging"></div><figcaption>Marks shown on Izumi packaging</figcaption></figure>
   <div class="footer-bottom"><small>&copy; 2026 Izumi Alkaline. Izumi Alkaline is a brand of YASEEN'S GADGETS GALLERY (sole proprietorship), Malerkotla, Punjab, India.</small></div>
-</footer><script src="site-header.js?v=20261204c" defer></script><script src="sw-register.js?v=20261204c" defer></script></body></html>
+</footer><script src="site-header.js?v=20261204g" defer></script><script src="track.js?v=20261204g" defer></script><script src="contact-form.js?v=20261204g" defer></script><script src="sw-register.js?v=20261204g" defer></script></body></html>

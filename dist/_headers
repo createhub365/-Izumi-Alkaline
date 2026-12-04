@@ -15,3 +15,9 @@
 
 /media/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/admin/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  Referrer-Policy: same-origin

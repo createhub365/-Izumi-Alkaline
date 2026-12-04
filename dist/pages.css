@@ -91,3 +91,9 @@
 .cart-feedback[hidden]{display:none}
 .cart-feedback button{font:inherit;font-weight:650;border:1px solid #cfe3d8;border-radius:30px;background:transparent;color:#fff;padding:4px 12px;cursor:pointer}
 @media(max-width:520px){.field-grid{grid-template-columns:1fr}.field-grid label{grid-column:1/-1}#shop-dialog{padding:16px}}
+.contact-form{margin-top:18px;max-width:640px}
+.contact-form .pill{border:0;cursor:pointer;font:inherit}
+.contact-status{display:inline-block;margin:0 0 0 12px;font-weight:600;color:#214d40}
+.contact-status.error{color:#b0482a}
+.fine-print{font-size:.85rem;color:#5d746a;margin:0}
+.model-description{margin:-4px 0 14px;color:#3b5a4e}

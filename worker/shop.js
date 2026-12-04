@@ -29,7 +29,8 @@ export const mode = env => (env.PAYU_MODE === 'live' ? 'live' : 'test');
 
 /* Online payment opens only when keys are set, an order can be recorded (KV list or email), prices and delivery are set. */
 export const isOpen = (env, catalog = CATALOG, delivery = DELIVERY_CHARGE) =>
-  Boolean(env.PAYU_KEY && env.PAYU_SALT && (env.ORDERS || (env.RESEND_API_KEY && env.ORDER_EMAIL))) &&
+  Boolean(env.PAYU_KEY && env.PAYU_SALT &&
+    ((env.SUPABASE_URL && env.SUPABASE_SERVICE_KEY) || env.ORDERS || (env.RESEND_API_KEY && env.ORDER_EMAIL))) &&
   Number.isFinite(delivery) && delivery >= 0 &&
   Object.values(catalog).every(p => p.price > 0);
 

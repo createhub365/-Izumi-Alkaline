@@ -83,19 +83,52 @@ video.addEventListener('error', () => {
 reduced.addEventListener('change', event => {
   if (event.matches) { stopAuto(); video.pause(); }
 });
-document.querySelectorAll('[data-model]').forEach(button => {
-  button.addEventListener('click', () => {
-    const key = button.dataset.model;
-    const model = modelOptions[key];
-    for (const [field, value] of Object.entries(model)) {
-      document.querySelector('#model-' + field).textContent = value;
-    }
-    document.querySelector('#model-image').src = 'media/offer-' + key + '.webp';
-    document.querySelector('#model-image').alt = 'Illustrative preview of the Izumi ' + model.name;
-    document.querySelector('[data-buy]').dataset.buy = key;
-    document.querySelector('[data-add]').dataset.add = key;
-    document.querySelectorAll('[data-model]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-    show(0);
+/* Product options. The built-in two are a fallback; shop-cart.js sends the live list from the server
+   (Supabase products table, edited in /admin) as the 'izumi:products' event. */
+const rupeeText = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+const imageFor = (key, model) => model.image ? (/^https?:\/\//.test(model.image) ? model.image : model.image.replace(/^\//, '')) : 'media/offer-' + key + '.webp';
+function selectModel(key) {
+  const model = modelOptions[key];
+  if (!model) return;
+  for (const field of ['name','price','capacity','size','weight']) {
+    const cell = document.querySelector('#model-' + field);
+    if (cell) cell.textContent = model[field] || '—';
+  }
+  const about = document.querySelector('#model-description');
+  if (about) { about.textContent = model.description || ''; about.hidden = !model.description; }
+  const picture = document.querySelector('#model-image');
+  picture.onerror = () => { picture.onerror = null; picture.src = 'media/hero-device.webp'; };
+  picture.src = imageFor(key, model);
+  document.querySelector('#model-image').alt = 'Illustrative preview of the Izumi ' + model.name;
+  document.querySelector('[data-buy]').dataset.buy = key;
+  document.querySelector('[data-add]').dataset.add = key;
+  document.querySelectorAll('[data-model]').forEach(option => option.setAttribute('aria-pressed', String(option.dataset.model === key)));
+}
+function bindModelButtons() {
+  document.querySelectorAll('[data-model]').forEach(button => {
+    button.addEventListener('click', () => { selectModel(button.dataset.model); show(0); });
   });
+}
+document.addEventListener('izumi:products', event => {
+  const products = event.detail || {};
+  const keys = Object.keys(products);
+  if (!keys.length) return;
+  for (const key of Object.keys(modelOptions)) delete modelOptions[key];
+  for (const key of keys) {
+    const p = products[key];
+    modelOptions[key] = {name: p.name, price: rupeeText.format(p.price), capacity: p.capacity, size: p.size, weight: p.weight,
+      description: p.description, image: p.image};
+  }
+  const current = document.querySelector('[data-buy]').dataset.buy;
+  const toggle = document.querySelector('.model-toggle');
+  toggle.replaceChildren(...keys.map(key => {
+    const button = Object.assign(document.createElement('button'), {type:'button', textContent: modelOptions[key].name});
+    button.dataset.model = key;
+    return button;
+  }));
+  toggle.hidden = keys.length < 2;
+  bindModelButtons();
+  selectModel(keys.includes(current) ? current : keys[0]);
 });
+bindModelButtons();
 show(0);

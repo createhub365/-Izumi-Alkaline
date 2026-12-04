@@ -1,6 +1,8 @@
 /* Izumi shop: cart, Buy Now, delivery address and checkout.
-   Prices shown here are for display only; the server (worker/shop.js) fixes the amount charged. Keep both in step. */
+   Prices here are a fallback for display only. /api/status sends the live list (Supabase, edited in /admin) and the
+   server fixes the amount charged. */
 const models = {small: {name:'Small Device', price:8000}, large: {name:'Large Device', price:12000}};
+const trackStep = (type, product) => { try { window.izumiTrack && window.izumiTrack(type, product); } catch {} };
 const MAX_QTY = 10;
 const storageKey = 'izumi-cart-v1';
 const addressKey = 'izumi-address-v1';
@@ -8,8 +10,9 @@ const $ = selector => document.querySelector(selector);
 const rupees = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
 
 let cart = {};
+let saved = {};
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey)) || {};
+  saved = JSON.parse(localStorage.getItem(storageKey)) || {};
   for (const key of Object.keys(models)) {
     if (Number.isInteger(saved[key]) && saved[key] > 0) cart[key] = Math.min(MAX_QTY, saved[key]);
   }
@@ -26,7 +29,21 @@ const notice = $('#cart-feedback');
 
 fetch('/api/status', {cache:'no-store'})
   .then(response => response.ok ? response.json() : null)
-  .then(data => { if (data) checkout = {open: data.open === true, delivery: data.delivery}; })
+  .then(data => {
+    if (!data) return;
+    checkout = {open: data.open === true, delivery: data.delivery};
+    const live = data.products && typeof data.products === 'object' ? data.products : null;
+    if (live && Object.keys(live).length) {
+      for (const key of Object.keys(models)) if (!live[key]) { delete models[key]; delete cart[key]; }
+      for (const [key, p] of Object.entries(live)) {
+        models[key] = {name: p.name, price: Number(p.price)};
+        if (!cart[key] && Number.isInteger(saved[key]) && saved[key] > 0) cart[key] = Math.min(MAX_QTY, saved[key]);
+      }
+      if (buyNow && !models[buyNow.key]) buyNow = undefined;
+      save();
+      document.dispatchEvent(new CustomEvent('izumi:products', {detail: live}));
+    }
+  })
   .catch(() => {})
   .finally(() => { if (dialog.open) render(); });
 
@@ -204,7 +221,8 @@ form.elements.phone.addEventListener('blur', () => {
 form.addEventListener('submit', event => {
   if (!Object.keys(order()).length) { event.preventDefault(); return; }
   storeAddress();
-  if (!checkout.open) { event.preventDefault(); emailOrder(); return; }
+  if (!checkout.open) { event.preventDefault(); trackStep('email_order'); emailOrder(); return; }
+  trackStep('pay_click');
   const button = $('#pay-button');
   button.disabled = true;
   button.textContent = 'Opening PayU…';
@@ -213,6 +231,8 @@ form.addEventListener('submit', event => {
 
 document.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.add;
+  if (!models[key]) return;
+  trackStep('add_to_cart', key);
   cart[key] = Math.min(MAX_QTY, (cart[key] || 0) + 1);
   save();
   $('#cart-feedback-text').textContent = models[key].name + ' added to cart (' + cart[key] + ').';
@@ -221,13 +241,15 @@ document.querySelectorAll('[data-add]').forEach(button => button.addEventListene
   feedbackTimer = setTimeout(() => { notice.hidden = true; }, 4000);
 }));
 document.querySelectorAll('[data-buy]').forEach(button => button.addEventListener('click', () => {
+  if (!models[button.dataset.buy]) return;
   buyNow = {key: button.dataset.buy, qty: 1};
+  trackStep('buy_now', buyNow.key);
   openDialog();
 }));
-const openCart = () => { buyNow = undefined; notice.hidden = true; openDialog(); };
+const openCart = () => { buyNow = undefined; notice.hidden = true; trackStep('checkout_open'); openDialog(); };
 $('#open-cart').addEventListener('click', openCart);
 $('#feedback-view-cart').addEventListener('click', openCart);
-$('#to-address').addEventListener('click', () => showStep('address'));
+$('#to-address').addEventListener('click', () => { trackStep('address_step'); showStep('address'); });
 $('#back-to-cart').addEventListener('click', () => showStep('cart'));
 $('#cart-empty-link').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {   /* a click on the dimmed backdrop closes the dialog */
