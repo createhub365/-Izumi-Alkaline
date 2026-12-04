@@ -1,7 +1,7 @@
 /* Izumi service worker: after the first visit, pages, styles, scripts and images open from this device.
    Videos are left to the browser's own cache (Range requests), which _headers keeps for 30 days.
    Bump VERSION on every deploy so old files are cleared. */
-const VERSION = 'izumi-v5-2026-12-04';
+const VERSION = 'izumi-v6-2026-12-04';
 // The host serves pages at clean URLs (/shop.html -> 307 -> /shop), so pages are stored by clean URL.
 const CORE = [
   './', 'shop', 'product', 'materials', 'water-testing', 'contact',
@@ -14,7 +14,8 @@ const CORE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(VERSION)
-      .then((cache) => Promise.all(CORE.map((url) => cache.add(url).catch(() => {}))))
+      // cache: 'reload' skips the browser's HTTP cache, so a new VERSION never stores yesterday's JS/CSS.
+      .then((cache) => Promise.all(CORE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
