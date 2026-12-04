@@ -103,7 +103,7 @@ function renderSummary() {
     row.append(dt, dd); summary.append(row);
   };
   for (const [key, qty] of Object.entries(items)) add(models[key].name + ' × ' + qty, rupees.format(models[key].price * qty));
-  if (checkout.open && deliveryKnown()) {
+  if (deliveryKnown()) {
     add('Delivery', checkout.delivery ? rupees.format(checkout.delivery) : 'Free');
     add('Total', rupees.format(sub + checkout.delivery), true);
   } else {
@@ -119,7 +119,7 @@ function renderSummary() {
   } else {
     form.removeAttribute('action');
     button.textContent = 'Send order by email';
-    $('#pay-note').textContent = 'Online payment opens soon. This opens your email app with your order and address filled in; Izumi will confirm delivery charge and payment.';
+    $('#pay-note').textContent = 'Online payment opens soon. This opens your email app with your order and address filled in; Izumi will reply with how to pay.';
   }
 }
 
@@ -174,7 +174,7 @@ function emailOrder() {
     '\n\nDeliver to:\n' + f.name.value + '\n' + f.phone.value + '\n' + f.address1.value + '\n' + f.address2.value +
     (f.landmark.value ? '\nLandmark: ' + f.landmark.value : '') + '\n' + f.city.value + ', ' + f.state.value + ' ' + f.pincode.value + '\nIndia' +
     (f.note.value ? '\n\nNote: ' + f.note.value : '') +
-    '\n\nPlease confirm the delivery charge and how to pay.\n';
+    '\n\nPlease confirm availability and how to pay.\n';
   location.href = 'mailto:info@izumialkaline.com?subject=' + encodeURIComponent('Izumi order: ' + f.name.value) + '&body=' + encodeURIComponent(body);
 }
 
