@@ -1,7 +1,7 @@
 /* Izumi shop: cart, Buy Now, delivery address and checkout.
    Prices here are a fallback for display only. /api/status sends the live list (Supabase, edited in /admin) and the
    server fixes the amount charged. */
-const models = {small: {name:'Small Device', price:8000}, large: {name:'Large Device', price:12000}};
+const models = {small: {name:'Small Device', price:10000}, large: {name:'Large Device', price:15000}};
 const trackStep = (type, product) => { try { window.izumiTrack && window.izumiTrack(type, product); } catch {} };
 const MAX_QTY = 10;
 const storageKey = 'izumi-cart-v1';

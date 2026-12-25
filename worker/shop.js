@@ -5,8 +5,8 @@
 /* PRICES live here, on the server, so a visitor cannot change them. Rupees, as shown on shop.html (2026-12-04).
    CONFIRM with the client that these include GST. If a price changes, change it here AND in dist/shop-cart.js. */
 export const CATALOG = {
-  small: { name: 'Izumi Small Device', price: 8000 },
-  large: { name: 'Izumi Large Device', price: 12000 }
+  small: { name: 'Izumi Small Device', price: 10000 },
+  large: { name: 'Izumi Large Device', price: 15000 }
 };
 
 /* Delivery charge in rupees for one order inside India. null = not confirmed yet, so online payment stays closed

@@ -1,6 +1,6 @@
 const modelOptions = {
-  small: {name:'Small Device', price:'₹8,000', capacity:'10,000–15,000 litres', size:'9 inches', weight:'700 g'},
-  large: {name:'Large Device', price:'₹12,000', capacity:'15,000–20,000 litres', size:'12 inches', weight:'850 g'}
+  small: {name:'Small Device', price:'₹10,000', capacity:'10,000–15,000 litres', size:'9 inches', weight:'700 g'},
+  large: {name:'Large Device', price:'₹15,000', capacity:'15,000–20,000 litres', size:'12 inches', weight:'850 g'}
 };
 const viewport = document.querySelector('.gallery-window');
 const track = document.querySelector('.offer-track');
